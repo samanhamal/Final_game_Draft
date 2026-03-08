@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bpdyea3gxv8qu"]
+
+[ext_resource type="Texture2D" uid="uid://oodyc2myno5n" path="res://e5213f1f6b6de56180eba5626250a5fd.webp" id="1_l2arl"]
+[ext_resource type="Script" uid="uid://cv2n14ecn2fgj" path="res://win_screen.gd" id="1_l5t5q"]
+[ext_resource type="Script" uid="uid://bbv6cmwqn4h7a" path="res://quit.gd" id="3_1txte"]
+
+[node name="WinScreen" type="Control" unique_id=199294583]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_l5t5q")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=108780311]
+layout_mode = 0
+offset_right = 1153.0
+offset_bottom = 646.0
+texture = ExtResource("1_l2arl")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1270657887]
+layout_mode = 0
+offset_left = 293.0
+offset_top = 181.0
+offset_right = 761.0
+offset_bottom = 366.0
+color = Color(2.5610046, 0.4705594, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=2005912919]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 207.0
+offset_right = 676.0
+offset_bottom = 295.0
+theme_override_font_sizes/font_size = 64
+text = "YOU WIN!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Replay" type="Button" parent="." unique_id=1013573407]
+layout_mode = 0
+offset_left = 513.0
+offset_top = 297.0
+offset_right = 600.0
+offset_bottom = 328.0
+text = "Play again"
+
+[node name="Quit" type="Button" parent="." unique_id=1616976148]
+layout_mode = 0
+offset_left = 683.0
+offset_top = 329.0
+offset_right = 760.0
+offset_bottom = 365.0
+text = "Quit"
+script = ExtResource("3_1txte")
+
+[connection signal="pressed" from="Replay" to="." method="_on_replay_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
